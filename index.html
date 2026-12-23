@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 版型沿用〈當美被演算法定義〉與獵槍專題 v2：滿版照片＋圖卡捲入 */
-:root{color-scheme:light;--ink:#000;--ink-3:#66655c;--rule:#d4a369;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root{--in:max(clamp(32px,8vw,140px),calc(50vw - 470px));color-scheme:light;--ink:#000;--ink-3:#66655c;--rule:#d4a369;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fdfae3;color:var(--ink);font:20px/1.85 var(--sans);letter-spacing:.02em;overflow-x:clip;line-break:strict}
 .progress{position:fixed;inset:0 0 auto;z-index:9;height:4px;pointer-events:none}
@@ -22,7 +22,7 @@ body{margin:0;background:#fdfae3;color:var(--ink);font:20px/1.85 var(--sans);let
 #nav a{flex:1 0 auto;background:var(--c);color:var(--t);text-align:center;text-decoration:none;font-size:16px;line-height:1.5;padding:12px 14px 10px;white-space:nowrap}
 #nav a.now{font-weight:700;box-shadow:inset 0 -4px var(--t)}
 #nav a:focus-visible{outline-offset:-4px}
-.label{position:relative;width:fit-content;max-width:calc(100vw - 24px);margin:0 0 34px calc(50% - 50vw)!important;padding:12px 58px 12px max(24px,calc(50vw - 588px));background:var(--c);color:var(--t);font-size:clamp(23px,2.5vw,33px)!important;line-height:1.45;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%)}
+.label{position:relative;width:fit-content;max-width:calc(100vw - 24px);margin:0 0 34px calc(50% - 50vw)!important;padding:12px 58px 12px var(--in);background:var(--c);color:var(--t);font-size:clamp(23px,2.5vw,33px)!important;line-height:1.45;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%)}
 .text .label{padding-left:max(24px,calc(50vw - 340px))}
 .label.over{position:absolute;z-index:3;margin:84px 0 0!important;padding-left:clamp(24px,7vw,120px)}
 #intro,#angles{position:relative}
@@ -45,7 +45,7 @@ h1{color:#d4a369;font:700 clamp(22px,5.2vw,68px)/1.35 var(--sans);margin:0}
 /* 文字版面 */
 .text{max-width:728px;margin:0 auto;padding:90px 24px 40px}
 .text p{margin:0 0 1.2em}
-.wide{max-width:1240px;margin:0 auto;padding:62px 32px 14px}
+.wide{margin:0 auto;padding:62px var(--in) 14px}
 .part>.wide:first-of-type{padding-top:84px}.part>.wide:last-child{padding-bottom:60px}
 h2{font:700 clamp(27px,3.2vw,42px)/1.4 var(--sans);margin:0 0 28px}
 .text h2{font-size:clamp(25px,2.6vw,32px)}.text p+h2,.text figure+h2{margin-top:90px}
@@ -97,15 +97,15 @@ thead th{font-size:15px;font-weight:400;color:var(--ink-3);border-color:#2b361c}
 .grp thead th{background:var(--h);color:var(--ht);font-size:16px;font-weight:700;border-color:var(--h)}
 .grp thead small{display:block;font-size:11px;font-weight:400;line-height:1.3}
 .grp tbody th{font-weight:400}
-.grp th:nth-child(1){width:20%}.grp th:nth-child(2){width:33%}.grp th:nth-child(3){width:17%}.grp th:nth-child(4){width:10%}
+.grp th:nth-child(1){width:16%}.grp th:nth-child(2){width:29%}.grp th:nth-child(3){width:18%}.grp th:nth-child(4){width:9.5%}
 .tw{overflow-x:auto}
 
 .four{font-size:20px}.four th,.four td{padding:18px 28px 18px 0}.four th:first-child{width:18%}
 
 /* 比例 */
-.split2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center}
+.split2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
 .pie{display:block;width:100%;max-height:66vh}.pie text{font-family:var(--sans)}
-.lead{font-size:clamp(20px,2vw,28px);margin:0 0 18px}
+.lead{font-size:clamp(20px,1.95vw,27px);margin:0 0 18px}
 
 /* 直引 */
 .q{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start;margin-top:0}
@@ -115,7 +115,7 @@ blockquote{margin:0 0 20px;font:400 clamp(20px,2vw,27px)/1.75 var(--sans);text-i
 .nofig+.nofig{border-top:1px solid var(--rule);padding-top:30px}.nofig blockquote{margin-bottom:18px}
 
 /* 段落說明：橫式時間軸，每段一個點 */
-#outline .wide{max-width:1440px;padding-top:66px;padding-bottom:36px}
+#outline .wide{max-width:1440px;padding:66px 32px 36px}
 #outline .label{margin-bottom:14px!important;padding-left:max(24px,calc(50vw - 688px))}
 .ph{color:#b17036;font-size:27px;line-height:1.4;margin:18px 0 20px}
 .line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);row-gap:30px}
@@ -165,7 +165,7 @@ dd{margin:0;font-size:21px}dd b{display:block;font-size:1.25em;line-height:1.5;m
 .anim .title>*{animation:rise .9s .25s both}.anim .title .ask{animation-delay:.7s}.anim .title .team{animation-delay:1.05s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 /* 草叢 */
-.grass{display:block;width:100%;height:clamp(70px,9vw,140px);margin-top:10px;overflow:hidden}@media(min-width:801px){#ratio{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}#ratio .wide{width:100%;padding-bottom:0}#ratio .grass{margin-top:-60px}}
+.grass{display:block;width:100%;height:clamp(70px,9vw,140px);margin-top:10px;overflow:hidden}@media(min-width:801px){#ratio{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}#ratio .wide{width:100%;padding-bottom:0;flex:1;display:flex;flex-direction:column}#ratio .split2{margin-block:auto;padding-bottom:50px}#ratio .grass{margin-top:-60px}}
 .grass path{transform-box:fill-box;transform-origin:50% 100%}.g0{fill:#d4a369}.g1{fill:#626c3e}.g2{fill:#2b361c}
 .anim .grass.on path{animation:sway 5.5s ease-in-out infinite alternate}.anim .grass .g1{animation-duration:4.4s!important;animation-delay:-2s!important}.anim .grass .g2{animation-duration:6.4s!important;animation-delay:-3s!important}
 @keyframes sway{from{transform:skewX(-2.6deg)}to{transform:skewX(2.6deg)}}
@@ -184,7 +184,7 @@ dd{margin:0;font-size:21px}dd b{display:block;font-size:1.25em;line-height:1.5;m
 .who img{transition:clip-path .9s cubic-bezier(.6,0,.2,1)}.anim .who:not(.in) img{clip-path:inset(0 100% 0 0)}
 /* 圓餅圖順時針展開 */
 @property --a{syntax:"<angle>";inherits:false;initial-value:360deg}
-.pie{--a:360deg;-webkit-mask:conic-gradient(from 0deg at 56.25% 50%,#000 var(--a),transparent 0);mask:conic-gradient(from 0deg at 56.25% 50%,#000 var(--a),transparent 0);transition:--a 1.5s cubic-bezier(.5,0,.2,1);aspect-ratio:480/400;width:auto;max-width:100%;margin:auto}
+.pie{--a:360deg;-webkit-mask:conic-gradient(from 0deg at 50% 50%,#000 var(--a),transparent 0);mask:conic-gradient(from 0deg at 50% 50%,#000 var(--a),transparent 0);transition:--a 1.5s cubic-bezier(.5,0,.2,1);aspect-ratio:1;width:auto;max-width:100%;margin:auto}
 .anim .pie:not(.in){--a:0deg}
 /* 心智圖：先中心，再往外長 */
 .mind .core{transition:transform .6s cubic-bezier(.2,1.3,.4,1)}.mind path{stroke-dasharray:1;transition:stroke-dashoffset .8s .4s}.mind path.tw{transition-delay:1s}
@@ -203,6 +203,7 @@ dd{margin:0;font-size:21px}dd b{display:block;font-size:1.25em;line-height:1.5;m
   .line{display:block;border-left:3px solid #2b361c;margin-left:8px;padding-left:22px}.line li{padding-bottom:24px}.line .no{padding-bottom:3px}
   .line li>div{border:0;padding:0}.line li>div::before{left:-32px;top:-26px}.line li:last-child>div::after{display:none}
   body{font-size:18px}.label.over{margin-top:70px!important}
+  :root{--in:22px}#outline .wide{padding-inline:22px}
   .wide{padding:80px 22px 30px;min-height:0}
   .fb-card{line-height:1.75;font-size:16.5px}
   thead th{white-space:normal}.grp table{min-width:660px;font-size:14px}.four thead{display:none}.four,.four tbody{display:block}.four tr{display:block;padding:14px 0;border-top:1px solid var(--rule)}
@@ -308,7 +309,7 @@ html.lenis{height:auto}.lenis.lenis-stopped{overflow:hidden}
 <div class="wide ratio" data-stop>
   <h2 class="label">採訪納入比例</h2>
   <div class="split2">
-    <svg class="pie" viewBox="-70 0 480 400" role="img" aria-label="圓餅圖：報導出現的受訪者占 84.6%，其餘 15.4%">
+    <svg class="pie" viewBox="18 18 364 364" role="img" aria-label="圓餅圖：報導出現的受訪者占 84.6%，其餘 15.4%">
       <path d="M200 200V20A180 180 0 1 1 51.86 97.75Z" fill="#2b361c"/>
       <path d="M200 200L51.86 97.75A180 180 0 0 1 200 20Z" fill="#d4a369"/>
       <text x="222" y="276" text-anchor="middle" fill="#fdfae3" font-size="52" font-weight="700" id="pct">84.6%</text>
